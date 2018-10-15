@@ -239,6 +239,53 @@ select job,min(avg(sal+nvl(comm,0)))
 from emp
 group by job;
 ```
+- 각 부서별로 가장 월급을 많이 받는 사람의 이름, 부서명, 급여
+```
+SELECT e.ename, d.dname, e.sal
+FROM EMP e join DEPT d on e.DEPTNO = d.DEPTNO
+WHERE (e.DEPTNO, e.SAL) IN (SELECT e.DEPTNO, MAX(SAL) FROM EMP GROUP BY DEPTNO)
+ORDER BY e.DEPTNO;
+```
+- 사원 JAMES의 사원번호, 이름, 급여, 부서명와 그의 매니저 이름, 매니저 부서명을 출력하시오.
+```
+SELECT E1.EMPNO, E1.ENAME, E1.SAL, D1.DNAME,
+E2.ENAME MGRNAME, D2.DNAME MGRDNAME
+FROM EMP E1, EMP E2, DEPT D1,DEPT D2
+WHERE E2.EMPNO=E1.MGR
+AND E1.DEPTNO=D1.DEPTNO
+AND E2.DEPTNO=D2.DEPTNO
+AND E1.ENAME='JAMES';
+```
+- 급여가 20번 부서의 평균 급여보다 많고 매니저으로서 20번 부서에 속하지 않은 사원의 모든 정보를 출력하시오.
+```
+SELECT *
+FROM EMP
+WHERE EMPNO IN (SELECT DISTINCT MGR FROM EMP) 
+AND DEPTNO !=20
+AND SAL > (SELECT AVG(SAL)
+    FROM EMP
+    WHERE DEPTNO=20);
+```
+- test(NO, empno, ename, sal, mgr) 이라는 테이블을 만들고, 사원 테이블에서 관리자 사번이 7839번이고 급여가 2000에서 3000사이에 있는 사원의 사번, 사원명, 급여, 관리자 사번을 입력하는 INSERT문을 작성해 보자.
+```
+create table test (
+		no   number(3),
+		empno number(4),
+		ename varchar2(10),
+		sal number(7,2),
+		mgr number(4))
+/
+create sequenece seq
+start with 1
+maxvalue 1000
+increment by 1;
+/
+insert into test
+select seq.nextval, empno, ename, sal, mgr
+from emp
+where mgr = 7839
+and sal between 2500 and 3000;
+```
 - FORD 씨와 월급이 같은 사람, 월급을 출력하시오. (FORD 씨는 제외하시오.)
 ```
 select ename, sal
