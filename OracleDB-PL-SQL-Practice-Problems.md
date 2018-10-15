@@ -1,6 +1,5 @@
 1. 구구단 중 3단을 출력하는 익명 블록을 만들어보자.
-```
-<정답>
+``` sql
 BEGIN  
 DBMS_OUTPUT.PUT_LINE('3 * 1 = ' || 3*1);
 DBMS_OUTPUT.PUT_LINE('3 * 2 = ' || 3*2);
@@ -33,7 +32,8 @@ END;
 <입사일자> : 현재일자
 <부서번호> : 50
 ```
-<정답>DECLARE
+<정답>
+DECLARE
 vn_max_empno employees.employee_id%TYPE;
 vs_email    employees.email%TYPE;
 BEGIN
