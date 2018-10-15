@@ -1,4 +1,4 @@
-# OracleLecture
+# Oracle SQL PL SQL   Practice problem
 
 ```
 SELECT *
