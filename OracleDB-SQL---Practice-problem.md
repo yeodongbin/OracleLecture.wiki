@@ -1,6 +1,58 @@
-# Oracle SQL PL/SQL   Practice problem
+---------------------------[ SELECT ]-----------------------------------
+
+- 부서번호가 10번인 사원들의 사원번호, 이름, 월급을 출력하시오.
 ```
-SELECT *
+SELECT EMPNO, ENAME, SAL 
+FROM EMP 
+WHERE DEPTNO=10;
+```
+- 사원번호가 7369인 사원의 이름, 입사일, 부서번호를 출력하시오.
+```
+SELECT ENAME, HIREDATE, DEPTNO 
+FROM EMP 
+WHERE EMPNO=7369;
+```
+- 이름이 ALLEN인 사원의 모든 사원 정보를 출력하시오.
+```
+SELECT * 
+FROM EMP 
+WHERE ENAME='ALLEN';
+```
+- JOB이 MANAGER가 아닌 사원의 모든 정보를 출력하시오.
+```
+SELECT * 
+FROM EMP 
+WHERE JOB <> 'MANAGER' OR JOB IS NULL;
+```
+- 급여가 800 이상인 사원의 이름, 급여, 부서번호를 출력하시오.
+```
+SELECT ENAME, SAL, DEPTNO 
+FROM EMP 
+WHERE SAL>=800;
+```
+- 입사일이 81/04/02 보다 늦고 82/12/09 보다 빠른 사원의 이름, 월급, 부서번호를 출력하시오.
+```
+SELECT ENAME, SAL, DEPTNO 
+FROM EMP 
+WHERE HIREDATE > TO_DATE('19810402','yyyymmdd') 
+and HIREDATE < TO_DATE('19821209','yyyymmdd');
+```
+- 이름이 S로 시작하는 사원의 사원번호, 이름, 입사일, 부서번호를 출력하시오.
+```
+SELECT EMPNO,ENAME,HIREDATE,DEPTNO 
+FROM EMP
+WHERE ENAME LIKE 'S%';
+```
+- 이름 중 S자가 들어가 있는 사원의 사원정보를 출력하시오.
+```
+SELECT EMPNO,ENAME,HIREDATE,DEPTNO 
+FROM EMP
+WHERE ENAME LIKE '%S%';
+```
+---------------------------[ JOIN ]-----------------------------------
+- 직책이 SALESMAN, ANALYST 인 사람의 모든 정보를 출력하시오.
+```
+SELECT * 
 FROM EMP
 WHERE JOB = 'SALESMAN' OR JOB = 'ANALYST'
 ORDER BY DEPTNO, JOB, SAL;
@@ -24,6 +76,52 @@ SELECT *
 FROM EMP
 WHERE JOB = SOME('SALESMAN','ANALYST')
 ORDER BY DEPTNO, JOB, SAL;
+```
+- 부서가 30이고 급여가 1500이상인 사원의 이름, 부서명 급여를 출력하시오.(가능 방법 4가지 이상)
+```
+SELECT e.ENAME, d.DNAME, e.SAL
+FROM EMP e, DEPT d
+WHERE e.DEPTNO=d.DEPTNO
+AND e.DEPTNO=30 AND e.SAL >= 1500;
+/
+SELECT ENAME, DNAME, SAL
+FROM EMP natural join DEPT 
+WHERE DEPTNO=30 AND SAL >= 1500;
+/
+SELECT ENAME, DNAME, SAL
+FROM EMP join DEPT using(DEPTNO)
+WHERE DEPTNO=30 AND SAL >= 1500;
+/
+SELECT e.ENAME, d.DNAME, e.SAL
+FROM EMP e join DEPT d on e.DEPTNO=d.DEPTNO
+WHERE e.DEPTNO=30 AND e.SAL >= 1500;
+```
+- 급여가 1500 이상이고 부서번호가 30번인 사원 중 JOB이 MANAGER인 사람의 정보를 출력하시오.
+```
+SELECT e.ENAME, d.DNAME, e.SAL
+FROM EMP e, DEPT d
+WHERE e.DEPTNO=d.DEPTNO
+AND e.DEPTNO=30 AND e.SAL >= 1500 AND e.JOB='MANAGER';
+```
+- 부서번호가 30번인 사원들 중 사원번호, 이름, 입사일을 출력하는데 사원번호를 오름차순으로 정렬하시오.
+```
+SELECT EMPNO, ENAME, HIREDATE
+FROM EMP
+WHERE DEPTNO=30
+ORDER BY 1;
+```
+- 부서번호별로 정렬하여 모든 정보를 출력하는데 부서별로 급여가 높은 사원부터 출력하시오.
+```
+SELECT * 
+FROM EMP
+ORDER BY DEPTNO, SAL DESC NULLS LAST;
+```
+- 부서별 평균급여를 출력하시오. (단, 평균급여는 소수 둘째자리까지 출력하시오)
+```
+SELECT DEPTNO, ROUND(AVG(SAL),2)
+FROM EMP 
+GROUP BY DEPTNO
+ORDER BY 1;# Oracle SQL PL/SQL   Practice problem
 ```
 - 사원들의 정보를 사원직무별, 급여 순으로 검색하라. 단 급여는 1000만원 이상만 검색하라
 ```
