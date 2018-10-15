@@ -141,7 +141,7 @@ select job,min(avg(sal+nvl(comm,0)))
 from emp
 group by job;
 ```
--FORD 씨와 월급이 같은 사람, 월급을 출력하시오. (FORD 씨는 제외하시오.)
+- FORD 씨와 월급이 같은 사람, 월급을 출력하시오. (FORD 씨는 제외하시오.)
 ```
 select ename, sal
 from emp
