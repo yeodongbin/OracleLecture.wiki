@@ -1,5 +1,4 @@
-# Oracle SQL PL SQL   Practice problem
-
+# Oracle SQL PL/SQL   Practice problem
 ```
 SELECT *
 FROM EMP
@@ -26,7 +25,6 @@ FROM EMP
 WHERE JOB = SOME('SALESMAN','ANALYST')
 ORDER BY DEPTNO, JOB, SAL;
 ```
-
 - 사원들의 정보를 사원직무별, 급여 순으로 검색하라. 단 급여는 1000만원 이상만 검색하라
 ```
 select * 
@@ -34,8 +32,6 @@ from emp
 where sal >=1000
 order by job, sal;
 ```
-
-
 - JOB이 Manager가 아닌 사원의 사원번호, 이름, 직무별 출력하시오. 단, JOB이 없는 사원은 제외한다.
 ```
 select empno, ename, job
@@ -43,8 +39,6 @@ from emp
 where job <> 'MANAGER' and job is not null
 order by job;
 ```
-
-
 - 사원들의 사원이름과 사원직무를 연결하여 검색하여라. (예: King PRESIDENT)
 ```
 select concat(concat(inticap(ename),' '),job) 
@@ -53,25 +47,25 @@ from emp;
 select inticap(ename)||' '||job 
 from emp;
 ```
-
-
 - 사원들의 사원이름과 사원이름의 길이를 검색하여라 단 매니저만 검색하시오.
-select ename,
-from emp
-where
-
+```
+select ???
+from ???
+where ???
+```
 
 - emp 테이블의 hiredate를 연도로 출력하시오.
+```
 select empno, ename, job, mgr,
        to_char(hiredate,'yyyy"년"') as hiredate,
        sal,comm,deptno
 from emp;
-
-
+```
 - 학생들중에 기계과 학생들은 등록금을 10000만원
             전기전자 학생들은 등록금을 9000만원
             컴퓨터정보 학생들은 등록금을 8000만원이라고 한다.
 학번, 이름, 과, 등록금을 출력하시오. 단, 2013학번만 출력합니다.
+```
 select stu_no, stu_name, stu_dept,
 case stu_dept when '기계' then '10000'
               when '전기전자' then '9000'
@@ -80,7 +74,8 @@ case stu_dept when '기계' then '10000'
 end as 등록금
 from student
 where stu_no like '2013%';
-
+```
+```
 select stu_no, stu_name, stu_dept,
 decode(stu_dept,'기계','10000',
                 '전기전자','9000',
@@ -88,64 +83,66 @@ decode(stu_dept,'기계','10000',
       '0') as 등록금
 from student
 where stu_no like '2013%';
-
-
+```
 - 부서NO, 부서별 평균 임금을 출력하시오. 단, 평균 임금이 2000이하인 부서는 제외
+```
 select deptno, avg(sal)
 from emp
 group by deptno
 having avg(sal) > 2000;
-
-
+```
 - 1981년입사자들의 평균 임금(sal)을 출력하시오. 
+```
 select avg(sal)
 from emp
 where to_char(hiredate,'yyyyddmm') like ('1981%');
-
+```
+```
 SELECT avg(sal)
 FROM emp
 GROUP BY SUBSTR(hiredate, 1, 2)
 HAVING SUBSTR(hiredate, 1, 2) = '81';
-
+```
+```
 X
 select hiredate as 입사일, avg(sal) 평균임금
 from emp
 group by hiredate
 having hiredate like '81%';
-
+```
+```
 select avg(sal)
 from emp
 where to_char(hiredate,'yyyy') = '1981';
 //group by to_char(hiredate,'yyyy');
-
-
+```
 - 직무별 최대 임금을 출력하시오.
+```
 select job,max(sal)
 from emp
 group by job
 order by max(sal) desc;
-
-
+```
 - SALESMAN의 커미션 평균를 출력하시오.
+```
 select avg(nvl(comm,0))
 from emp
 where job = 'SALESMAN';
-
+```
+```
 select avg(nvl(comm,0))
 from emp
 group by job
 having job = 'SALESMAN';
-
-
+```
 - 직무 중 가장 적게 수입을 가지는 직무의 평균 월급을 출력하시오.(커미션 포함)
+```
 select job,min(avg(sal+nvl(comm,0)))
 from emp
 group by job;
-
-
--FORD 씨와 월급이 같은 사람, 월급을 출력하시오.
-(FORD 씨는 제외하시오.)
-
+```
+-FORD 씨와 월급이 같은 사람, 월급을 출력하시오. (FORD 씨는 제외하시오.)
+```
 select ename, sal
 from emp
 where sal = 
@@ -153,21 +150,21 @@ where sal =
 from emp
 where ename = 'FORD')
 and ename <> 'FORD';
-
+```
+```
 //포드 월급 (3000)
 select sal
 from emp
 where ename = 'FORD';
-
-
+```
 - 사원 이름이 JONES인 직원의 부서명을 출력
+```
 select dname
 from dept
 where deptno = (select deptno
                 from emp
                 where ename = 'JONES');
-
-
+```
 - 평균 급여보다 많은 급여를 받는 사원의 이름, 사번, 급여를 급여 내림차순으로 출력
 select avg(sal) 
 from emp; //평균 급여
