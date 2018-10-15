@@ -1,4 +1,4 @@
--------------------------------------[ SELECT ]-----------------------------------
+-----------------------------------------------[ SELECT ]---------------------------------------------
 
 - 부서번호가 10번인 사원들의 사원번호, 이름, 월급을 출력하시오.
 ```
@@ -49,7 +49,7 @@ SELECT EMPNO,ENAME,HIREDATE,DEPTNO
 FROM EMP
 WHERE ENAME LIKE '%S%';
 ```
--------------------------------------[ JOIN ]-----------------------------------
+-----------------------------------------------[ JOIN ]---------------------------------------------
 - 직책이 SALESMAN, ANALYST 인 사람의 모든 정보를 출력하시오.
 ```
 SELECT * 
@@ -79,19 +79,20 @@ ORDER BY DEPTNO, JOB, SAL;
 ```
 - 부서가 30이고 급여가 1500이상인 사원의 이름, 부서명 급여를 출력하시오.(가능 방법 4가지 이상)
 ```
+// 1
 SELECT e.ENAME, d.DNAME, e.SAL
 FROM EMP e, DEPT d
 WHERE e.DEPTNO=d.DEPTNO
 AND e.DEPTNO=30 AND e.SAL >= 1500;
-/
+// 2
 SELECT ENAME, DNAME, SAL
 FROM EMP natural join DEPT 
 WHERE DEPTNO=30 AND SAL >= 1500;
-/
+// 3
 SELECT ENAME, DNAME, SAL
 FROM EMP join DEPT using(DEPTNO)
 WHERE DEPTNO=30 AND SAL >= 1500;
-/
+// 4
 SELECT e.ENAME, d.DNAME, e.SAL
 FROM EMP e join DEPT d on e.DEPTNO=d.DEPTNO
 WHERE e.DEPTNO=30 AND e.SAL >= 1500;
@@ -159,10 +160,7 @@ select empno, ename, job, mgr,
        sal,comm,deptno
 from emp;
 ```
-- 학생들중에 기계과 학생들은 등록금을 10000만원
-            전기전자 학생들은 등록금을 9000만원
-            컴퓨터정보 학생들은 등록금을 8000만원이라고 한다.
-학번, 이름, 과, 등록금을 출력하시오. 단, 2013학번만 출력합니다.
+- 학생들중에 기계과 학생들은 등록금을 10000만원, 전기전자 학생들은 등록금을 9000만원, 컴퓨터정보 학생들은 등록금을 8000만원이라고 한다. 학번, 이름, 과, 등록금을 출력하시오. 단, 2013학번만 출력합니다.
 ```
 select stu_no, stu_name, stu_dept,
 case stu_dept when '기계' then '10000'
@@ -233,7 +231,7 @@ from emp
 group by job
 having job = 'SALESMAN';
 ```
-- 직무 중 가장 적게 수입을 가지는 직무의 평균 월급을 출력하시오.(커미션 포함)
+- 직무 중 가장 적게 수입을 가지는 직무의 평균 월급을 출력하시오. (커미션 포함)
 ```
 select job,min(avg(sal+nvl(comm,0)))
 from emp
@@ -302,7 +300,7 @@ select sal
 from emp
 where ename = 'FORD';
 ```
-- 사원 이름이 JONES인 직원의 부서명을 출력
+- 사원 이름이 JONES인 직원의 부서명을 출력하시오
 ```
 select dname
 from dept
@@ -310,7 +308,7 @@ where deptno = (select deptno
                 from emp
                 where ename = 'JONES');
 ```
-- 평균 급여보다 많은 급여를 받는 사원의 이름, 사번, 급여를 급여 내림차순으로 출력
+- 평균 급여보다 많은 급여를 받는 사원의 이름, 사번, 급여를 급여 내림차순으로 출력하시오
 ```
 select avg(sal) 
 from emp; //평균 급여
@@ -362,7 +360,7 @@ where sal = (select sal
              where comm = (select max(comm)
                            from emp));
 ```
-- 전기전자 학생수 보다 많거나 같은 학과의 과 이름, 학생수를 출력하시오.(과이름 내림차순)
+- 전기전자 학생수 보다 많거나 같은 학과의 과 이름, 학생수를 출력하시오. (과이름 내림차순)
 ```
 select count(*) from student 
 where stu_dept = '전기전자';
@@ -636,9 +634,7 @@ UPDATE emp
 SET job = 'CEO'
 WHERE mgr is null;
 ```
-- 외국인 학생 테이블(fore_student) 작성시에 오류가 발생하였다.
-외국인 학생 MAKE를 student 테이블에 추가합니다.
-전체 한국 학생들의 클래스는 모두 A반으로 변경하시오.
+- 외국인 학생 테이블(fore_student) 작성시에 오류가 발생하였다. 외국인 학생 MAKE를 student 테이블에 추가합니다. 전체 한국 학생들의 클래스는 모두 A반으로 변경하시오.
 ```
 <오류 발생 명령문>
 CREATE TABLE fore_student
@@ -666,7 +662,7 @@ INSERT VALUES(fore.stu_no,
 	      fore.stu_weight);
 ```
 
------------------------------------------------------
+////////////////////////////////////////////////////////////////////////////////////////////
 ```
 ** 테이블 생성
 CREATE TABLE student_1 (
