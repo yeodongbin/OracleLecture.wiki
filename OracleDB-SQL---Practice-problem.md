@@ -146,7 +146,7 @@ from emp;
 select inticap(ename)||' '||job 
 from emp;
 ```
-- 사원들의 사원이름과 사원이름의 길이를 검색하여라 단 매니저만 검색하시오.
+- 사원들의 사원이름과 사원 이름의 길이를 검색하여라 단 매니저만 검색하시오.
 ```
 select ???
 from ???
@@ -163,11 +163,11 @@ from emp;
 - 학생들중에 기계과 학생들은 등록금을 10000만원, 전기전자 학생들은 등록금을 9000만원, 컴퓨터정보 학생들은 등록금을 8000만원이라고 한다. 학번, 이름, 과, 등록금을 출력하시오. 단, 2013학번만 출력합니다.
 ```
 select stu_no, stu_name, stu_dept,
-case stu_dept when '기계' then '10000'
-              when '전기전자' then '9000'
-              when '컴퓨터정보' then '8000'
+       case stu_dept when '기계' then '10000'
+                     when '전기전자' then '9000'
+                     when '컴퓨터정보' then '8000'
        else '0'
-end as 등록금
+       end as 등록금
 from student
 where stu_no like '2013%';
 ```
@@ -225,6 +225,7 @@ select avg(nvl(comm,0))
 from emp
 where job = 'SALESMAN';
 ```
+
 ```
 select avg(nvl(comm,0))
 from emp
@@ -323,6 +324,7 @@ order by sal;
 select empno from emp 
 where ename = 'BLAKE'; //BLAKE 사원번호
 
+
 select empno, ename, sal
 from emp
 where mgr = (select empno 
@@ -364,6 +366,7 @@ where sal = (select sal
 ```
 select count(*) from student 
 where stu_dept = '전기전자';
+
 select stu_dept, count(*) from student
 group by stu_dept
 having count(*) > (select count(*) from student 
@@ -377,14 +380,14 @@ from enrol;//가장 큰 enr_grade
 select stu_no
 from enrol 
 where enr_grade = (select max(enr_grade)
-from enrol);//가장 큰 enr_grade 가진 학번
+                   from enrol);//가장 큰 enr_grade 가진 학번
 
 select stu_weight/((stu_height/100)*(stu_height/100)) as BMI
 from student
 where stu_no = (select stu_no
-from enrol 
-where enr_grade = (select max(enr_grade)
-from enrol));//학번과 동일한 키와 몸무게
+                from enrol 
+                where enr_grade = (select max(enr_grade)
+                                   from enrol));//학번과 동일한 키와 몸무게
 ```
 - 여학생 중 가장 큰 키, 무거운 학생의 정보와 같은 학생 정보를 모두 출력하시오.
   (학과, 성별로 구분하여 표시할 것)
@@ -395,10 +398,9 @@ where stu_gender = 'F';
 
 select *
 from student
-where (stu_height,stu_weight) in 
-(select max(stu_height), max(stu_weight)
-from student
-where stu_gender = 'F')
+where (stu_height,stu_weight) in (select max(stu_height), max(stu_weight)
+                                  from student
+                                  where stu_gender = 'F')
 order by stu_dept, stu_gender;
 ```
 - 사원번호, 사원이름, 부서이름, 부서번호를 출력하시오. (5가지 종류를 모두 사용하여 출력할 것)
@@ -540,10 +542,10 @@ order by 3;
 
 SELECT e1.empno, e1.ename
 FROM emp e1, (SELECT mgr
-           FROM emp
-           GROUP BY mgr
-           HAVING mgr IS NOT NULL
-           ORDER BY COUNT(*) ASC) e2
+              FROM emp
+              GROUP BY mgr
+              HAVING mgr IS NOT NULL
+              ORDER BY COUNT(*) ASC) e2
 WHERE e1.empno = e2.mgr;
 ```
 
@@ -563,8 +565,8 @@ select stu.stu_name, stu.stu_dept
 from student stu join enrol e 
 on stu.stu_no = e.stu_no
 where e.sub_no = (select sub_no
-from subject
-where sub_name = '시스템분석설계');
+                  from subject
+                  where sub_name = '시스템분석설계');
 ```
 
 - enr_grade가 70이상인 학생들의 이름, 학과, 학번을 출력하시오. (join)
@@ -606,8 +608,8 @@ WHERE empno = 7902;
 UPDATE emp
 SET sal = sal + 100
 WHERE deptno = (SELECT deptno 
-FROM dept
-WHERE loc = 'DALLAS');
+                FROM dept
+                WHERE loc = 'DALLAS');
 ```
 - 부서번호 50, 부서이름 'PLANNING', 지역 'SEOUL'을 추가하시오.
 ```
@@ -625,8 +627,8 @@ WHERE comm is null;
 UPDATE emp
 SET comm = comm + 100
 WHERE mgr = (SELECT empno
-FROM emp
-WHERE ename = 'BLAKE');
+             FROM emp
+             WHERE ename = 'BLAKE');
 ```
 - 사장님 직함을 CEO로 변경하시오.
 ```
@@ -878,8 +880,7 @@ where deptno in (10,20);
 - 사원번호가 7369보다 큰 사원들의 사원이름, 입사일, 부서번호, 부서이름을 보여주는 VIEW(emp_2)를 만드시오.
 ```
 CREATE OR REPLACE VIEW emp_2
-AS select e.ename, e.hiredate, e.deptno, 
-d.dname
+AS select e.ename, e.hiredate, e.deptno, d.dname
 from emp e, dept d
 where e.deptno = d.deptno 
 and e.empno > 7369;
